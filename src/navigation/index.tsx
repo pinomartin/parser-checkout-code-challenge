@@ -1,51 +1,49 @@
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStaticNavigation, StaticParamList } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Platform } from 'react-native';
+import { createStaticNavigation } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 
-import { Explore } from './screens/Explore';
-import { Home } from './screens/Home';
-import { NotFound } from './screens/NotFound';
+import { Home } from "./screens/Home";
+import { NotFound } from "./screens/NotFound";
+import { ResultPayment } from "./screens/ResultPayment";
+import { SecureWebView } from "./screens/SecureWebView";
 
-import { HapticTab } from '@/components/HapticTab';
-import { IconSymbol } from '@/components/ui/IconSymbol';
-import TabBarBackground from '@/components/ui/TabBarBackground';
+export type RootParamList = {
+  Home: undefined;
+  ResultPayment: { status: "success" | "failure" | "pending" };
+  SecureWebView: { url: string };
+};
 
-const HomeTabs = createBottomTabNavigator({
+const MainStack = createNativeStackNavigator({
   screens: {
     Home: {
       screen: Home,
       options: {
         headerShown: false,
-        tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
       },
     },
-    Explore: {
-      screen: Explore,
+    SecureWebView: {
+      screen: SecureWebView,
+      options: {
+        headerShown: true,
+        title: "Checkout",
+        headerBackButtonDisplayMode: "minimal",
+      },
+    },
+    ResultPayment: {
+      screen: ResultPayment,
       options: {
         headerShown: false,
-        tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+      },
+      linking: {
+        path: "resultpayment/:status",
       },
     },
-  },
-  screenOptions: {
-    headerShown: false,
-    tabBarButton: HapticTab,
-    tabBarBackground: TabBarBackground,
-    tabBarStyle: Platform.select({
-      ios: {
-        // Use a transparent background on iOS to show the blur effect
-        possition: 'absolute',
-      },
-      default: {},
-    }),
   },
 });
 
 const RootStack = createNativeStackNavigator({
   screens: {
-    HomeTabs: {
-      screen: HomeTabs,
+    MainStack: {
+      screen: MainStack,
       options: {
         headerShown: false,
       },
@@ -53,21 +51,10 @@ const RootStack = createNativeStackNavigator({
     NotFound: {
       screen: NotFound,
       options: {
-        title: '404',
-      },
-      linking: {
-        path: '*',
+        title: "404",
       },
     },
   },
 });
 
 export const Navigation = createStaticNavigation(RootStack);
-
-type RootStackParamList = StaticParamList<typeof RootStack>;
-
-declare global {
-  namespace ReactNavigation {
-    interface RootParamList extends RootStackParamList {}
-  }
-}

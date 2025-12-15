@@ -1,61 +1,142 @@
-# Starter Template with React Navigation
+# 💳 Checkout Challenge
 
-This is a minimal starter template for React Native apps using Expo and React Navigation.
+A React Native payment application integrating with Checkout.com API for secure credit card processing with 3D Secure authentication.
 
-## Launch your own
+## ✨ Features
 
-[![Launch with Expo](https://github.com/expo/examples/blob/master/.gh-assets/launch.svg?raw=true)](https://launch.expo.dev/?github=https://github.com/expo/examples/tree/master/with-react-navigation)
+- Real-time card input masking and validation (Luhn algorithm)
+- Auto card type detection (Visa, Mastercard, Amex)
+- 3D Secure authentication via WebView
+- Deep linking for payment results
+- Light/dark theme support
+- Cross-platform (iOS, Android, Web)
+- Comprehensive unit tests
 
-It includes the following:
+## 🛠️ Tech Stack
 
-- Example [Native Stack](https://reactnavigation.org/docs/native-stack-navigator) with a nested [Bottom Tab](https://reactnavigation.org/docs/bottom-tab-navigator)
-- Web support with [React Native for Web](https://necolas.github.io/react-native-web/)
-- TypeScript support and configured for React Navigation
-- Automatic [deep link](https://reactnavigation.org/docs/deep-linking) and [URL handling configuration](https://reactnavigation.org/docs/configuring-links)
-- Theme support [based on system appearance](https://reactnavigation.org/docs/themes/#using-the-operating-system-preferences)
-- Expo [Development Build](https://docs.expo.dev/develop/development-builds/introduction/) with [Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/)
-- Edge-to-edge configured on Android with [`react-native-edge-to-edge`](https://www.npmjs.com/package/react-native-edge-to-edge)
+- **React Native** 0.81.4 + **Expo** 54.0.1
+- **TypeScript** 5.9.2
+- **React Navigation** 7.x (Native Stack)
+- **Zod** - Schema validation
+- **react-native-advanced-input-mask** - Masked inputs
+- **react-native-reanimated** - Animations
+- **react-native-webview** - 3DS rendering
+- **Jest** + **Testing Library** - Unit testing
 
-## Getting Started
+## 🚀 Setup
 
-1. Create a new project using this template:
+### Prerequisites
+- Node.js 18+
+- Bun installed
+- iOS Simulator or Android Emulator
 
-   ```sh
-   npx create-expo-app --example with-react-navigation
-   yarn create expo-app --example with-react-navigation
-   pnpm create expo-app --example with-react-navigation
-   bun create expo-app --example with-react-navigation
-   ```
+### Installation
 
-## Running the app
+```bash
+# Install dependencies
+bun install
 
-- Install the dependencies:
+# Create .env file with your Checkout.com API keys
+echo "EXPO_PUBLIC_CHECKOUT_SANDBOX_PUBLIC_KEY=your_public_key" > .env
+echo "EXPO_PUBLIC_CHECKOUT_SANDBOX_PRIVATE_KEY=your_private_key" >> .env
 
-  ```sh
-  npx expo install
-  ```
+# Generate native projects
+bunx expo prebuild
 
-- Start the development server:
+# Start development server
+bun start
 
-  ```sh
-  npx expo start
-  ```
+# Run on platform
+bun run ios     # iOS
+bun run android # Android
+```
 
-- Build and run iOS and Android development builds:
+## 🧪 Testing
 
-  ```sh
-  npm run ios
-  # or
-  npm run android
-  ```
+```bash
+bun test              # Run all tests
+bun test:watch        # Watch mode
+bun test:coverage     # Coverage report
+```
 
-- In the terminal running the development server, press `i` to open the iOS simulator, `a` to open the Android device or emulator, or `w` to open the web browser.
+**Test Coverage:**
+- TextInputMask (26 tests)
+- ThemedText (13 tests)
+- ThemedView (9 tests)
+- Utils (8 tests)
 
-## Resources
+## 📂 Project Structure
 
-- [React Navigation documentation](https://reactnavigation.org/)
-- [Expo documentation](https://docs.expo.dev/)
+```
+src/
+├── api/              # Checkout.com API integration
+├── components/       # Reusable UI components + tests
+├── constants/        # Colors, payment configs
+├── hooks/            # useThemeColor, useColorScheme
+├── navigation/       # Routes and screens
+│   └── screens/      # Home, SecureWebView, ResultPayment
+├── schemas/          # Zod validation schemas
+└── utils/            # Card type detection
+```
+
+## 🔒 Security & Validation
+
+- **Tokenization**: Cards tokenized before processing
+- **3D Secure**: All payments require 3DS auth
+- **No Storage**: Card data never persisted
+- **Luhn Algorithm**: Card number checksum validation
+- **Real-time Validation**: Instant error feedback
+
+### Card Detection
+
+| Brand | First Digit | Color |
+|-------|-------------|-------|
+| Visa | 4 | Blue |
+| Mastercard | 5 | Orange |
+| Amex | 3 | Red |
+
+## 🧪 Test Cards (Sandbox)
+
+| Card Number | Brand | CVV | Expiration | 3DS Password |
+|------------|-------|-----|------------|--------------|
+| 4242 4242 4242 4242 | Visa | 100 | 06/2030 | Checkout1! |
+| 5555 5555 5555 4444 | Mastercard | 100 | 06/2030 | Checkout1! |
+| 3782 8224 6310 005 | Amex | 100 | 06/2030 | Checkout1! |
+
+💡 Use **"Preload Data"** button in app for quick testing
+
+## 🔧 Configuration
+
+### Change Payment Amount
+Edit `src/api/index.ts`:
+```typescript
+amount: 6540,  // Pence (£65.40)
+currency: "GBP"
+```
+
+### Deep Linking URLs
+- Success: `checkoutchallenge://resultpayment/success`
+- Failure: `checkoutchallenge://resultpayment/failure`
+
+## 🐛 Troubleshooting
+
+```bash
+# Clear cache
+bunx expo start --clear
+
+# iOS pod install
+cd ios && pod install && cd ..
+
+# Clean Android
+cd android && ./gradlew clean && cd ..
+```
+
+## 📚 Resources
+
+- [Checkout.com API Docs](https://www.checkout.com/docs)
+- [Expo Documentation](https://docs.expo.dev/)
+- [React Navigation](https://reactnavigation.org/)
 
 ---
 
-Demo assets are from [lucide.dev](https://lucide.dev/)
+**Built with React Native + Expo + Checkout.com**
